@@ -1,0 +1,405 @@
+/* Chapter 9 · takeaway — three cards + closer */
+
+.tk-scene {
+  position: absolute;
+  inset: 0;
+  padding: 80px 100px 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.tk-mono   { font-family: var(--font-mono); letter-spacing: 0.05em; }
+.tk-accent { color: var(--accent); }
+
+.tk-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.tk-corner--tl { top: 56px; left: 56px; }
+.tk-corner--tr { top: 56px; right: 56px; }
+.tk-corner--bl { bottom: 56px; left: 56px; }
+.tk-corner--br { bottom: 56px; right: 56px; }
+
+.tk-tag {
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+@keyframes tkFadeIn {
+  from { transform: translateY(14px); opacity: 0; }
+  to   { transform: none;              opacity: 1; }
+}
+
+/* ── Step 1 intro ── */
+
+.tk-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  margin-top: 30px;
+  animation: tkFadeIn 800ms ease-out both;
+}
+.tk-intro__hook {
+  font-size: 32px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.tk-intro__hero {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  margin-top: 6px;
+}
+.tk-intro__num {
+  font-size: 200px;
+  color: var(--accent);
+  line-height: 0.9;
+}
+.tk-intro__unit {
+  font-size: 36px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  padding-bottom: 14px;
+}
+.tk-intro__cn {
+  font-size: 38px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  padding-bottom: 14px;
+}
+.tk-intro__rule {
+  width: 540px;
+  margin: 12px 0 20px;
+  animation: tkRuleDraw 700ms 600ms ease-out both;
+  transform-origin: center;
+}
+@keyframes tkRuleDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.tk-intro__cards {
+  display: flex;
+  gap: 26px;
+}
+.tk-slot {
+  width: 240px;
+  height: 160px;
+  border: 2px dashed var(--text-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  animation: tkFadeIn 600ms ease-out forwards;
+}
+.tk-slot__num {
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.24em;
+}
+.tk-slot__placeholder {
+  font-size: 24px;
+  color: var(--text-faint);
+  letter-spacing: 0.4em;
+}
+
+/* ── cards row (steps 2/3/4) ── */
+
+.tk-cards-scene {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 36px;
+  flex: 1;
+  animation: tkFadeIn 600ms ease-out both;
+}
+
+.tk-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 26px;
+}
+
+.tk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 30px;
+  background: var(--surface-2);
+  transition: all 400ms ease;
+  min-height: 220px;
+}
+.tk-card--dim {
+  opacity: 0.45;
+  border: 2px dashed var(--text-faint);
+}
+.tk-card--lit {
+  border: 2px solid var(--accent-soft);
+  opacity: 1;
+}
+.tk-card--active {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 28px var(--accent-soft);
+  background: var(--surface-3);
+}
+
+.tk-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.tk-card__num {
+  font-size: 16px;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+}
+.tk-card--dim .tk-card__num { color: var(--text-faint); }
+.tk-card__mono {
+  font-size: 22px;
+  color: var(--text);
+  letter-spacing: 0.16em;
+}
+.tk-card--dim .tk-card__mono { color: var(--text-mute); }
+
+.tk-card__svg {
+  display: grid;
+  place-items: center;
+}
+
+.tk-card__cn {
+  font-size: 26px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+.tk-card--dim .tk-card__cn { color: var(--text-mute); }
+
+/* card detail body */
+
+.tk-detail {
+  display: grid;
+  place-items: center;
+  padding: 0 60px;
+}
+.tk-detail__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: tkFadeIn 600ms ease-out both;
+}
+.tk-detail__lead {
+  font-size: 17px;
+  color: var(--accent);
+  letter-spacing: 0.24em;
+}
+.tk-detail__line {
+  font-size: 56px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.tk-detail__sub {
+  font-size: 26px;
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+/* ── Step 5 timeline ── */
+
+.tk-tl-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  flex: 1;
+}
+
+.tk-cards--summary {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.tk-card--summary {
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 26px;
+  min-height: auto;
+  border: 2px solid var(--accent-soft);
+  opacity: 1;
+}
+.tk-card__cn-small {
+  font-size: 24px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+
+.tk-tl {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px 40px;
+  background: var(--surface-2);
+}
+.tk-tl__head {
+  font-size: 16px;
+  color: var(--accent);
+  letter-spacing: 0.24em;
+}
+.tk-tl__rail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 30px 40px;
+}
+.tk-tl__rail-line {
+  position: absolute;
+  top: 42px;
+  left: 60px;
+  right: 60px;
+  border-top: 2px dashed var(--rule);
+}
+.tk-tl__pt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 220px;
+}
+.tk-tl__dot {
+  width: 22px; height: 22px;
+  background: var(--shell);
+  border: 2px solid var(--text-mute);
+  position: relative;
+  z-index: 1;
+}
+.tk-tl__pt--featured .tk-tl__dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  width: 28px; height: 28px;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+.tk-tl__pt--muted .tk-tl__dot {
+  background: var(--text-mute);
+  border-color: var(--text-mute);
+}
+.tk-tl__year {
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.tk-tl__pt--muted .tk-tl__year { color: var(--text-mute); }
+.tk-tl__label {
+  font-size: 18px;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.tk-tl__pt--muted .tk-tl__label { color: var(--text-mute); }
+.tk-tl__pt--featured .tk-tl__label { color: var(--accent); font-weight: 500; }
+
+.tk-bridge {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  align-self: center;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+}
+.tk-bridge__mono {
+  font-size: 15px;
+  color: var(--accent);
+  letter-spacing: 0.24em;
+}
+.tk-bridge__cn {
+  font-size: 26px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+
+/* ── Step 6 closer ── */
+
+.tk-closer {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 0 30px;
+  animation: tkFadeIn 700ms ease-out both;
+}
+.tk-closer__chart {
+  padding: 14px;
+  background: var(--surface-2);
+  border: 2px dashed var(--rule);
+  transform: rotate(-2deg);
+}
+
+.tk-closer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tk-closer__rule-mono {
+  font-size: 16px;
+  color: var(--accent);
+  letter-spacing: 0.24em;
+}
+.tk-closer__line {
+  font-size: 42px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.tk-closer__line--1 { animation: tkFadeIn 600ms 200ms ease-out both; }
+.tk-closer__line--2 { animation: tkFadeIn 600ms 800ms ease-out both; }
+.tk-closer__strike {
+  font-family: var(--font-mono);
+  text-decoration: line-through;
+  text-decoration-color: #e85a5a;
+  text-decoration-thickness: 4px;
+  color: var(--text-mute);
+  padding: 0 12px;
+  font-size: 36px;
+}
+.tk-closer__rule { margin: 14px 0; max-width: 480px; }
+
+.tk-closer__hero {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  animation: tkHeroIn 900ms 1400ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes tkHeroIn {
+  from { transform: translateY(14px); opacity: 0; letter-spacing: 0.2em; }
+  to   { transform: none;              opacity: 1; letter-spacing: normal; }
+}
+.tk-closer__hero-cn {
+  font-size: 72px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+.tk-closer__hero-cn--accent { color: var(--accent); }
+.tk-closer__hero-sep {
+  font-size: 56px;
+  color: var(--text-faint);
+}
+.tk-closer__hero-en {
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  margin-top: 6px;
+  animation: tkFadeIn 600ms 2100ms ease-out both;
+}

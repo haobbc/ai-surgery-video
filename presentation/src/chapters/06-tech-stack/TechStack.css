@@ -1,0 +1,204 @@
+/* Chapter 6 · tech-stack — 3 technical pillars (ML/DL + NLP) */
+
+.ts-scene {
+  position: absolute;
+  inset: 0;
+  padding: 90px 120px 100px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 36px;
+}
+.ts-mono { font-family: var(--font-mono); letter-spacing: 0.05em; }
+
+.ts-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.ts-corner--tl { top: 56px; left: 56px; }
+.ts-corner--tr { top: 56px; right: 56px; }
+.ts-corner--bl { bottom: 56px; left: 56px; }
+.ts-corner--br { bottom: 56px; right: 56px; }
+
+.ts-tag {
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+@keyframes tsFadeIn {
+  from { transform: translateY(14px); opacity: 0; }
+  to   { transform: none;              opacity: 1; }
+}
+
+/* ── Step 1 question ── */
+
+.ts-question {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  align-self: center;
+  animation: tsFadeIn 800ms ease-out both;
+}
+.ts-q__cn {
+  font-size: 64px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.ts-q__hero {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 8px;
+}
+.ts-q__num {
+  font-size: 160px;
+  color: var(--accent);
+  line-height: 1;
+}
+.ts-q__unit {
+  font-size: 28px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  padding-bottom: 18px;
+}
+.ts-q__rule {
+  width: 540px;
+  margin: 18px 0;
+  animation: tsRuleDraw 700ms 600ms ease-out both;
+  transform-origin: center;
+}
+@keyframes tsRuleDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.ts-q__pillars-ghost {
+  display: flex;
+  gap: 24px;
+  animation: tsFadeIn 600ms 1100ms ease-out both;
+}
+
+.ts-slot {
+  width: 220px;
+  height: 140px;
+  border: 2px dashed var(--text-faint);
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.ts-slot--ghost .ts-slot__q {
+  font-size: 56px;
+  color: var(--text-faint);
+}
+
+/* ── pillars ── */
+
+.ts-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 36px;
+  align-self: center;
+  width: 100%;
+}
+
+.ts-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 30px 32px;
+  background: var(--surface-2);
+  min-height: 460px;
+  animation: tsPillarIn 700ms cubic-bezier(.22,.61,.36,1) both;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.ts-pillar--hidden {
+  opacity: 0.35;
+  transform: scale(0.96);
+}
+.ts-pillar--featured { border: 2px solid var(--accent-soft); }
+@keyframes tsPillarIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: none;              opacity: 1; }
+}
+
+.ts-pillar__head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.ts-pillar__mono {
+  font-size: 56px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+}
+.ts-pillar__cn {
+  font-size: 28px;
+  color: var(--text);
+}
+
+.ts-pillar__desc {
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.14em;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--rule);
+}
+
+.ts-pillar__svg {
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+  min-height: 150px;
+}
+
+.ts-pillar__apps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ts-pillar__app {
+  font-size: 19px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent);
+  background: rgba(77, 210, 255, 0.04);
+}
+.ts-pillar--hidden .ts-pillar__app {
+  border-left-color: var(--text-faint);
+  color: var(--text-faint);
+}
+
+/* ── stacked note ── */
+
+.ts-stack-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px 30px;
+  background: var(--surface-2);
+  border: 2px dashed var(--accent);
+  align-self: center;
+  animation: tsFadeIn 700ms 800ms ease-out both;
+}
+.ts-stack-note__mono {
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.24em;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+}
+.ts-stack-note__cn {
+  font-size: 24px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}

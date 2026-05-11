@@ -1,0 +1,333 @@
+/* Chapter 2 · three-phases — persistent timeline + phase panels */
+
+.tp-scene {
+  position: absolute;
+  inset: 0;
+  padding: 90px 120px 100px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 36px;
+}
+
+.tp-mono   { font-family: var(--font-mono); letter-spacing: 0.05em; }
+.tp-accent { color: var(--accent); }
+
+.tp-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.tp-corner--tl { top: 56px; left: 56px; }
+.tp-corner--tr { top: 56px; right: 56px; }
+.tp-corner--bl { bottom: 56px; left: 56px; }
+.tp-corner--br { bottom: 56px; right: 56px; }
+
+.tp-tag {
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+/* ── timeline ── */
+
+.tp-timeline {
+  position: relative;
+  height: 130px;
+  margin: 0 60px;
+}
+.tp-timeline__rail {
+  position: absolute;
+  top: 56px;
+  left: 6%;
+  right: 6%;
+  border-top: 2px dashed var(--rule);
+}
+
+.tp-node {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 220px;
+  transition: opacity 400ms ease;
+  opacity: 0.55;
+}
+.tp-node--past   { opacity: 0.72; }
+.tp-node--active { opacity: 1; }
+
+.tp-node__tick {
+  font-size: 16px;
+  color: var(--text-faint);
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+
+.tp-node__dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: var(--shell);
+  border: 2px solid var(--text-faint);
+  margin-bottom: 18px;
+  transition: all 400ms cubic-bezier(.22,.61,.36,1);
+}
+.tp-node--past .tp-node__dot   { border-color: var(--text-mute); background: var(--text-mute); }
+.tp-node--active .tp-node__dot {
+  width: 32px; height: 32px; margin-top: -4px; margin-bottom: 14px;
+  border-color: var(--accent); background: var(--accent);
+  box-shadow: 0 0 0 8px var(--accent-soft), 0 0 26px var(--accent-glow);
+}
+
+.tp-node__mono {
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  margin-bottom: 4px;
+  transition: color 400ms ease;
+}
+.tp-node--active .tp-node__mono { color: var(--accent); }
+
+.tp-node__cn {
+  font-size: 22px;
+  color: var(--text-2);
+}
+.tp-node--active .tp-node__cn { color: var(--text); font-weight: 500; }
+
+/* ── content panel ── */
+
+.tp-panel {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+}
+
+/* Step 1 — intro lines */
+
+.tp-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: tpFadeIn 800ms ease-out both;
+}
+@keyframes tpFadeIn {
+  from { transform: translateY(14px); opacity: 0; }
+  to   { transform: none;              opacity: 1; }
+}
+.tp-intro__lead {
+  font-size: 18px;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+  margin-bottom: 12px;
+}
+.tp-intro__line {
+  font-size: 48px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.tp-intro__line:nth-of-type(2) {
+  animation: tpFadeIn 600ms 600ms ease-out both;
+}
+.tp-intro__line:nth-of-type(3) {
+  animation: tpFadeIn 600ms 1100ms ease-out both;
+}
+.tp-intro__sub {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.16em;
+  animation: tpFadeIn 600ms 1600ms ease-out both;
+}
+
+/* phase header (shared 2/3/4) */
+
+.tp-phase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  animation: tpFadeIn 600ms ease-out both;
+}
+
+.tp-phead {
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+}
+.tp-phead__cn {
+  font-size: 56px;
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.tp-phead__en {
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+.tp-phead__desc {
+  font-size: 20px;
+  color: var(--text-mute);
+  letter-spacing: 0.04em;
+}
+
+/* Step 2 — preop flow */
+
+.tp-flow {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  animation: tpFadeIn 700ms 200ms ease-out both;
+}
+.tp-flow__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 30px;
+  border: 2px dashed var(--rule);
+  background: var(--surface-2);
+  min-width: 180px;
+}
+.tp-flow__svg { line-height: 0; }
+.tp-flow__label {
+  font-size: 16px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+}
+.tp-flow__arrow { opacity: 0.85; }
+
+.tp-foot {
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.05em;
+  margin-top: 10px;
+}
+
+/* Step 3 — intraop OR view */
+
+.tp-or {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.tp-or__view {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 36px 50px;
+  background: var(--surface-2);
+  border: 2px solid var(--surface-3);
+  animation: tpFadeIn 700ms 200ms ease-out both;
+}
+.tp-or__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tp-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 22px;
+  color: var(--text-2);
+}
+.tp-legend__swatch {
+  width: 22px; height: 22px;
+  border: 2px solid;
+}
+.tp-legend--vessel .tp-legend__swatch { background: #e85a5a44; border-color: #e85a5a; }
+.tp-legend--tumor  .tp-legend__swatch { background: transparent; border-color: var(--text-2); border-style: dashed; }
+.tp-legend--safe   .tp-legend__swatch { background: var(--accent-soft); border-color: var(--accent); border-style: dashed; }
+.tp-legend--danger .tp-legend__swatch { background: #e85a5a22; border-color: #e85a5a; border-style: dashed; }
+
+/* Step 4 — postop tasks + supervisor */
+
+.tp-postop {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 80px;
+  animation: tpFadeIn 700ms 200ms ease-out both;
+}
+
+.tp-postop__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.tp-task {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 28px 18px 22px;
+  background: var(--surface-2);
+  min-width: 320px;
+}
+.tp-task__mono {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+}
+.tp-task__label {
+  grid-column: 2;
+  font-size: 22px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.tp-supervisor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-left: 24px;
+  border-left: 2px dashed var(--rule);
+  padding: 8px 0 8px 44px;
+}
+.tp-supervisor__lead {
+  font-size: 16px;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+}
+.tp-supervisor__hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 6px 0;
+}
+.tp-supervisor__from {
+  font-size: 40px;
+  color: var(--text-mute);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+.tp-supervisor__arrow {
+  font-size: 36px;
+  color: var(--accent);
+}
+.tp-supervisor__to {
+  font-size: 88px;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  animation: tpSupervisorIn 900ms 400ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes tpSupervisorIn {
+  from { letter-spacing: 0.35em; opacity: 0; }
+  to   { letter-spacing: -0.01em; opacity: 1; }
+}
+.tp-supervisor__sub {
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.12em;
+}

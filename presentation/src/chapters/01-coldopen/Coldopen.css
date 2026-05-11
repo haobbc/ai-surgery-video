@@ -1,0 +1,463 @@
+/* Chapter 1 · coldopen — drafting-board chart-room aesthetic.
+   All colors / fonts via theme tokens. Sizes / motion local. */
+
+.cd-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* corner crosshairs — drafting board signature */
+.cd-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--text-faint);
+  font-weight: 300;
+  pointer-events: none;
+  user-select: none;
+}
+.cd-corner--tl { top: 56px;    left: 56px; }
+.cd-corner--tr { top: 56px;    right: 56px; }
+.cd-corner--bl { bottom: 56px; left: 56px; }
+.cd-corner--br { bottom: 56px; right: 56px; }
+
+.cd-mono   { font-family: var(--font-mono); letter-spacing: 0.04em; }
+.cd-accent { color: var(--accent); }
+
+/* ────────────────────────────────────────────── */
+/* STEP 1 — CT REPORT                              */
+/* ────────────────────────────────────────────── */
+
+.cd-scene--report {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 160px;
+  gap: 80px;
+}
+
+.cd-report {
+  padding: 56px 64px;
+  width: 720px;
+  background: var(--surface-2);
+  animation: cdReportIn 700ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes cdReportIn {
+  from { transform: translateX(-24px); opacity: 0; }
+  to   { transform: none;               opacity: 1; }
+}
+
+.cd-report__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+}
+.cd-report__title { color: var(--accent); font-weight: 500; }
+.cd-report__date  { color: var(--text-mute); }
+
+.cd-report__rule  { margin: 22px 0; }
+
+.cd-report__row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  font-size: 22px;
+  line-height: 1.9;
+  color: var(--text-2);
+}
+.cd-report__label { color: var(--text-mute); font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.06em; }
+.cd-report__value { color: var(--text); }
+
+.cd-report__finding {
+  margin-top: 14px;
+  padding-top: 8px;
+}
+.cd-report__finding-label {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+.cd-report__finding-text {
+  font-size: 36px;
+  line-height: 1.35;
+  color: var(--text);
+  font-weight: 500;
+  animation: cdImpressionIn 900ms 400ms cubic-bezier(.22,.61,.36,1) both;
+}
+.cd-report__finding-sub {
+  margin-top: 14px;
+  color: var(--text-mute);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+@keyframes cdImpressionIn {
+  from { letter-spacing: 0.25em; opacity: 0; }
+  to   { letter-spacing: normal;  opacity: 1; }
+}
+
+.cd-brain-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: cdBrainIn 1100ms 500ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes cdBrainIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: none;              opacity: 1; }
+}
+.cd-brain-stub__label {
+  color: var(--accent);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+}
+
+.cd-line--report-to-brain {
+  position: absolute;
+  top: 50%;
+  left: calc(160px + 720px);
+  width: 240px;
+  height: 1px;
+  border-top: 2px dashed var(--accent-soft);
+  transform: translateY(-50%);
+  animation: cdLineDraw 800ms 1100ms ease-out both;
+  transform-origin: left center;
+}
+@keyframes cdLineDraw {
+  from { transform: translateY(-50%) scaleX(0); }
+  to   { transform: translateY(-50%) scaleX(1); }
+}
+
+.cd-headline--bottom {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  animation: cdHeadlineIn 800ms 1600ms ease-out both;
+}
+@keyframes cdHeadlineIn {
+  from { transform: translate(-50%, 12px); opacity: 0; }
+  to   { transform: translate(-50%, 0);    opacity: 1; }
+}
+
+/* ────────────────────────────────────────────── */
+/* STEP 2 — ENTRY POINT QUESTION                   */
+/* ────────────────────────────────────────────── */
+
+.cd-scene--entry {
+  display: block;
+  position: relative;
+}
+
+.cd-brain-large {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-58%, -50%);
+  width: 880px;
+  height: 660px;
+  animation: cdBrainLargeIn 900ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes cdBrainLargeIn {
+  from { transform: translate(-58%, -50%) scale(0.94); opacity: 0; }
+  to   { transform: translate(-58%, -50%) scale(1);    opacity: 1; }
+}
+
+/* candidate trajectory lines draw in stagger */
+.cd-traj {
+  stroke-dashoffset: 0;
+  animation: cdTrajDraw 600ms ease-out both;
+}
+.cd-traj--1 { animation-delay: 700ms; }
+.cd-traj--2 { animation-delay: 900ms; }
+.cd-traj--3 { animation-delay: 1100ms; }
+@keyframes cdTrajDraw {
+  from { opacity: 0; stroke-dashoffset: 60; }
+  to   { opacity: 1; stroke-dashoffset: 0;  }
+}
+
+.cd-callout {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  font-size: 20px;
+  color: var(--text-2);
+  background: rgba(10, 18, 36, 0.7);
+  border: 1px dashed var(--rule);
+}
+.cd-callout__dot {
+  width: 12px;
+  height: 12px;
+  background: #e85a5a;
+  border-radius: 0;
+}
+.cd-callout__dot--tract { background: var(--text-2); }
+
+.cd-callout--vessel {
+  top: 220px;
+  left: 1100px;
+  animation: cdCalloutIn 600ms 1400ms ease-out both;
+}
+.cd-callout--tract {
+  top: 720px;
+  left: 1080px;
+  animation: cdCalloutIn 600ms 1600ms ease-out both;
+}
+@keyframes cdCalloutIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to   { transform: none;                opacity: 1; }
+}
+
+.cd-question {
+  position: absolute;
+  top: 50%;
+  right: 200px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  animation: cdQuestionIn 700ms 200ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes cdQuestionIn {
+  from { transform: translate(28px, -50%); opacity: 0; }
+  to   { transform: translate(0, -50%);    opacity: 1; }
+}
+.cd-question__mark {
+  font-family: var(--font-mono);
+  font-size: 200px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  animation: cdMarkPulse 1800ms ease-in-out infinite alternate;
+}
+@keyframes cdMarkPulse {
+  from { text-shadow: 0 0 0 transparent; opacity: 0.85; }
+  to   { text-shadow: 0 0 28px var(--accent-glow); opacity: 1; }
+}
+.cd-question__line {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.cd-question__sub {
+  font-size: 22px;
+  color: var(--text-mute);
+  letter-spacing: 0.04em;
+}
+
+/* ────────────────────────────────────────────── */
+/* STEP 3 — OLD vs AI                              */
+/* ────────────────────────────────────────────── */
+
+.cd-scene--vs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 120px;
+  gap: 40px;
+}
+
+.cd-vs__panel {
+  position: relative;
+  padding: 60px 56px;
+  height: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  background: var(--surface-2);
+}
+.cd-vs__panel--old { animation: cdPanelInL 700ms cubic-bezier(.22,.61,.36,1) both; }
+.cd-vs__panel--ai  {
+  animation: cdPanelInR 700ms 220ms cubic-bezier(.22,.61,.36,1) both;
+  border: 2px solid var(--accent-soft);
+}
+@keyframes cdPanelInL {
+  from { transform: translateX(-32px); opacity: 0; }
+  to   { transform: none;                opacity: 1; }
+}
+@keyframes cdPanelInR {
+  from { transform: translateX(32px); opacity: 0; }
+  to   { transform: none;               opacity: 1; }
+}
+
+.cd-vs__tag {
+  align-self: flex-start;
+  padding: 7px 14px;
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  border: 1px dashed var(--rule);
+}
+.cd-vs__tag--ai {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.cd-atlas-stack {
+  position: relative;
+  width: 280px;
+  height: 120px;
+  margin-left: 30px;
+}
+.cd-atlas-stack__book {
+  position: absolute;
+  border: 2px solid var(--text-faint);
+  background: var(--surface);
+}
+.cd-atlas-stack__book--1 { left: 0;   bottom: 0;  width: 280px; height: 36px; z-index: 3; display: flex; align-items: center; padding-left: 18px; }
+.cd-atlas-stack__book--2 { left: 8px; bottom: 38px; width: 260px; height: 32px; z-index: 2; opacity: 0.7; }
+.cd-atlas-stack__book--3 { left: 18px; bottom: 72px; width: 244px; height: 28px; z-index: 1; opacity: 0.45; }
+.cd-atlas-stack__spine {
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+}
+
+.cd-clock {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--text-mute);
+}
+.cd-clock__label { font-size: 22px; letter-spacing: 0.1em; }
+
+.cd-attempts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+.cd-attempts__label {
+  color: var(--text-mute);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+
+.cd-vs__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 60px;
+  color: var(--text-faint);
+  width: 80px;
+  position: relative;
+}
+.cd-vs__divider::before,
+.cd-vs__divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 220px;
+  border-left: 2px dashed var(--rule);
+}
+.cd-vs__divider::before { top: 0; }
+.cd-vs__divider::after  { bottom: 0; }
+.cd-vs__divider-label { background: var(--shell); padding: 16px 0; z-index: 1; }
+
+.cd-ai-flow { display: grid; place-items: center; }
+
+/* ────────────────────────────────────────────── */
+/* STEP 4 — 70 MIN HERO                            */
+/* ────────────────────────────────────────────── */
+
+.cd-scene--seventy {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.cd-seventy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.cd-seventy__hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  animation: cdSeventyIn 900ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes cdSeventyIn {
+  from { transform: translateY(28px); opacity: 0; letter-spacing: 0.4em; }
+  to   { transform: none;              opacity: 1; letter-spacing: normal; }
+}
+
+.cd-seventy__num {
+  font-size: 360px;
+  line-height: 0.9;
+  color: var(--accent);
+}
+.cd-seventy__unit {
+  font-size: 64px;
+  color: var(--text-mute);
+  letter-spacing: 0.16em;
+  padding-bottom: 30px;
+}
+
+.cd-seventy__rule {
+  width: 540px;
+  margin: 10px 0;
+  animation: cdRuleDraw 700ms 700ms ease-out both;
+  transform-origin: center;
+}
+@keyframes cdRuleDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.cd-seventy__caption {
+  font-size: 40px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  animation: cdCaptionIn 600ms 1100ms ease-out both;
+}
+.cd-seventy__sub {
+  margin-top: 8px;
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.1em;
+  animation: cdCaptionIn 600ms 1400ms ease-out both;
+}
+@keyframes cdCaptionIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: none;              opacity: 1; }
+}
+
+.cd-pointer {
+  position: absolute;
+  bottom: 110px;
+  right: 180px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-mute);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  animation: cdPointerIn 600ms 1800ms ease-out both;
+}
+.cd-pointer__arrow {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--accent);
+}
+@keyframes cdPointerIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to   { transform: none;                opacity: 1; }
+}
